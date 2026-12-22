@@ -1,0 +1,512 @@
+
+.solar-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  color: #f1f3ff;
+}
+
+/* PAGE HEADER */
+
+.solar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(120deg, #151a35, #101629);
+  border: 1px solid #292e50;
+  border-radius: 15px;
+  padding: 27px 30px;
+  margin-bottom: 25px;
+}
+
+.solar-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a18aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.solar-header h1 {
+  font-size: 29px;
+  margin: 13px 0 9px;
+}
+
+.solar-header p {
+  color: #a2a8c2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.solar-header-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  color: #a28aff;
+  background: #282047;
+  border: 1px solid #493a80;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #7657ff22;
+  flex-shrink: 0;
+}
+
+/* SOLAR SYSTEM OVERVIEW */
+
+.solar-overview {
+  background: #111528;
+  border: 1px solid #252b48;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.overview-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.overview-title span {
+  color: #9298b5;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.overview-title h2 {
+  font-size: 19px;
+  margin-top: 7px;
+}
+
+.planet-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #38315f;
+  border-radius: 7px;
+  color: #ae9aff;
+  background: #201b3a;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.planet-selector {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.planet-option {
+  min-width: 0;
+  position: relative;
+  min-height: 110px;
+  background: #171b30;
+  border: 1px solid #292e4b;
+  border-radius: 11px;
+  color: #a5abc4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.25s;
+}
+
+.planet-option:hover {
+  background: #202440;
+  border-color: #8066ef;
+  transform: translateY(-3px);
+}
+
+.planet-option.selected {
+  background: #252044;
+  border-color: #957aff;
+  color: white;
+  box-shadow: 0 0 20px #8066ef22;
+}
+
+.planet-option span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.planet-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: inset -7px -5px 10px #0008,
+    0 0 15px #ffffff13;
+}
+
+.planet-mercury {
+  background: radial-gradient(circle at 30% 25%, #d4d4d4, #777 70%);
+}
+
+.planet-venus {
+  background: radial-gradient(circle at 30% 25%, #f9d5a0, #a86636 75%);
+}
+
+.planet-earth {
+  background: radial-gradient(circle at 30% 25%, #74d4ff, #2460b9 60%, #12345b);
+  box-shadow: inset -6px -5px 10px #0008,
+    0 0 12px #388fff66;
+}
+
+.planet-mars {
+  background: radial-gradient(circle at 30% 25%, #ffad83, #b74629 75%);
+}
+
+.planet-jupiter {
+  background: repeating-linear-gradient(
+    0deg,
+    #c58b63,
+    #e5c4a0 5px,
+    #9c654a 9px
+  );
+}
+
+.planet-saturn {
+  background: radial-gradient(circle at 30% 25%, #f5dba1, #b48a52 75%);
+  position: relative;
+}
+
+.planet-saturn::after {
+  content: "";
+  position: absolute;
+  width: 53px;
+  height: 17px;
+  border: 3px solid #c9b28a;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.planet-uranus {
+  background: radial-gradient(circle at 30% 25%, #b2f4fa, #52a7b7 75%);
+}
+
+.planet-neptune {
+  background: radial-gradient(circle at 30% 25%, #8aa8ff, #3152c4 75%);
+}
+
+.planet-active-dot {
+  width: 5px;
+  height: 5px;
+  background: #a78bfa;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #a78bfa;
+}
+
+.planet-selector-note {
+  color: #737b9d;
+  text-align: center;
+  font-size: 10px;
+  margin-top: 20px;
+}
+
+/* PLANET DETAILS */
+
+.planet-details {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.planet-image-panel {
+  height: 390px;
+  position: relative;
+  border: 1px solid #292e4c;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #121629;
+}
+
+.planet-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.planet-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 7, 20, 0.95),
+    rgba(5, 7, 20, 0.05) 75%
+  );
+}
+
+.planet-image-caption {
+  position: absolute;
+  bottom: 65px;
+  left: 23px;
+}
+
+.planet-image-caption span {
+  color: #ae9aff;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.planet-image-caption h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.planet-image-caption p {
+  color: #b8bed3;
+  font-size: 12px;
+}
+
+.planet-navigation {
+  position: absolute;
+  bottom: 17px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planet-navigation button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: #ffffff15;
+  color: white;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+
+.planet-navigation button:hover {
+  background: #795cff;
+  border-color: #795cff;
+}
+
+.planet-navigation span {
+  color: #d0d3e4;
+  font-size: 11px;
+}
+
+/* PLANET INFORMATION */
+
+.planet-information {
+  padding: 25px;
+  background: #111528;
+  border: 1px solid #252b48;
+  border-radius: 14px;
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a48bff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.planet-information > h2 {
+  font-size: 28px;
+  margin: 15px 0 10px;
+}
+
+.planet-description {
+  color: #a4aac4;
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 65px;
+  margin-bottom: 20px;
+}
+
+.planet-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.fact-card {
+  padding: 15px;
+  border-radius: 10px;
+  background: #181d33;
+  border: 1px solid #2b304c;
+}
+
+.fact-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  margin-bottom: 13px;
+}
+
+.fact-icon.purple {
+  color: #b49aff;
+  background: #302451;
+}
+
+.fact-icon.blue {
+  color: #72aaff;
+  background: #1b3151;
+}
+
+.fact-icon.orange {
+  color: #ffae75;
+  background: #432c29;
+}
+
+.fact-icon.cyan {
+  color: #60dce9;
+  background: #173844;
+}
+
+.fact-card > span {
+  color: #858ca9;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.fact-card h3 {
+  color: #f1f2ff;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* EXTRA INFORMATION */
+
+.planet-extra {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.extra-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #111528;
+  border: 1px solid #252b48;
+  padding: 20px;
+  border-radius: 12px;
+  color: #a48bff;
+}
+
+.extra-card span {
+  color: #8e95b1;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.extra-card h3 {
+  color: white;
+  font-size: 17px;
+  margin-top: 7px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .planet-selector {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .planet-details {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-image-panel {
+    height: 350px;
+  }
+}
+
+@media (max-width: 750px) {
+  .solar-header {
+    padding: 20px;
+  }
+
+  .solar-header h1 {
+    font-size: 23px;
+  }
+
+  .solar-header-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .solar-overview {
+    padding: 17px;
+  }
+
+  .planet-selector {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .planet-option {
+    min-height: 95px;
+  }
+
+  .planet-orb {
+    width: 31px;
+    height: 31px;
+  }
+
+  .planet-information {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .solar-header {
+    padding: 17px;
+  }
+
+  .solar-header-icon {
+    display: none;
+  }
+
+  .overview-title {
+    align-items: flex-start;
+  }
+
+  .overview-title h2 {
+    font-size: 16px;
+  }
+
+  .planet-option span {
+    font-size: 9px;
+  }
+
+  .planet-image-panel {
+    height: 300px;
+  }
+
+  .planet-facts {
+    gap: 8px;
+  }
+
+  .fact-card {
+    padding: 11px;
+  }
+
+  .fact-card h3 {
+    font-size: 11px;
+  }
+
+  .planet-extra {
+    grid-template-columns: 1fr;
+  }
+}

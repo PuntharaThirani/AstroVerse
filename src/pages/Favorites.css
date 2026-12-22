@@ -1,0 +1,244 @@
+
+.favorites-page {
+  min-height: 100vh;
+  padding: 30px;
+  color: #f1f5ff;
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.favorites-eyebrow {
+  color: #a18fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.favorites-header h1 {
+  margin: 10px 0;
+  font-size: 32px;
+}
+
+.favorites-header p {
+  color: #929db5;
+  font-size: 14px;
+}
+
+.favorites-header-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd16c;
+  background: rgba(255, 209, 108, 0.1);
+  border: 1px solid rgba(255, 209, 108, 0.25);
+  border-radius: 18px;
+}
+
+.favorites-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 240px;
+  padding: 18px;
+  margin-bottom: 25px;
+  background: #151b2d;
+  border: 1px solid #29334b;
+  border-radius: 14px;
+}
+
+.favorites-summary-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a99aff;
+  background: rgba(139, 124, 255, 0.12);
+  border-radius: 12px;
+}
+
+.favorites-summary span {
+  color: #929db5;
+  font-size: 11px;
+}
+
+.favorites-summary h2 {
+  margin: 4px 0 0;
+  font-size: 23px;
+}
+
+.favorites-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+  max-width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 25px;
+  background: #151b2d;
+  border: 1px solid #29334b;
+  border-radius: 12px;
+  color: #929db5;
+}
+
+.favorites-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.favorites-search input::placeholder {
+  color: #78839b;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.favorite-card {
+  overflow: hidden;
+  background: #151b2d;
+  border: 1px solid #29334b;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+  border-color: #8275ff;
+}
+
+.favorite-image {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  background: #202744;
+}
+
+.favorite-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 101, 124, 0.9);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.favorite-remove:hover {
+  background: #ff405f;
+}
+
+.favorite-card-content {
+  padding: 18px;
+}
+
+.favorite-card-content > span {
+  color: #a18fff;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.favorite-card-content h3 {
+  margin: 9px 0;
+  font-size: 17px;
+}
+
+.favorite-card-content p {
+  min-height: 65px;
+  color: #929db5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.favorite-card-content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: #a99aff;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.favorite-card-content a:hover {
+  color: white;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 75px 20px;
+  background: #151b2d;
+  border: 1px dashed #35405a;
+  border-radius: 17px;
+}
+
+.favorites-empty-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: #a99aff;
+  background: rgba(139, 124, 255, 0.12);
+  border-radius: 50%;
+}
+
+.favorites-empty h2 {
+  font-size: 20px;
+}
+
+.favorites-empty p {
+  color: #929db5;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .favorites-page {
+    padding: 20px 15px;
+  }
+
+  .favorites-header h1 {
+    font-size: 26px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-summary {
+    width: 100%;
+  }
+}
