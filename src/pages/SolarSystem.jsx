@@ -11,13 +11,16 @@ import {
   Info,
   Sparkles
 } from "lucide-react";
+
 import "./SolarSystem.css";
+import SolarSystem3D from "../components/SolarSystem3D";
+import Planet3D from "../components/Planet3D";
 
 const planets = [
   {
     name: "Mercury",
     type: "Terrestrial Planet",
-    image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=900",
+    image: "/textures/2k_mercury.jpg",
     description:
       "Mercury is the smallest planet in our solar system and the closest planet to the Sun.",
     distance: "57.9 Million km",
@@ -31,7 +34,7 @@ const planets = [
   {
     name: "Venus",
     type: "Terrestrial Planet",
-    image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=900",
+    image: "/textures/2k_venus_surface.jpg",
     description:
       "Venus is the second planet from the Sun. It has a thick atmosphere and is the hottest planet in our solar system.",
     distance: "108.2 Million km",
@@ -45,7 +48,7 @@ const planets = [
   {
     name: "Earth",
     type: "Terrestrial Planet",
-    image: "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=900",
+    image: "/textures/2k_earth_daymap.jpg",
     description:
       "Earth is our home planet. It is the only known planet to support life and has liquid water on its surface.",
     distance: "149.6 Million km",
@@ -59,7 +62,7 @@ const planets = [
   {
     name: "Mars",
     type: "Terrestrial Planet",
-    image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=900",
+    image: "/textures/2k_mars.jpg",
     description:
       "Mars is known as the Red Planet because of its reddish surface. Scientists are studying it for signs of ancient life.",
     distance: "227.9 Million km",
@@ -73,7 +76,7 @@ const planets = [
   {
     name: "Jupiter",
     type: "Gas Giant",
-    image: "https://images.unsplash.com/photo-1630839437035-dac17da580d0?w=900",
+    image: "/textures/2k_jupiter.jpg",
     description:
       "Jupiter is the largest planet in our solar system. Its Great Red Spot is a giant storm that has lasted for centuries.",
     distance: "778.6 Million km",
@@ -87,7 +90,7 @@ const planets = [
   {
     name: "Saturn",
     type: "Gas Giant",
-    image: "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=900",
+    image: "/textures/2k_saturn.jpg",
     description:
       "Saturn is famous for its spectacular ring system made mainly of ice and rocky particles.",
     distance: "1.43 Billion km",
@@ -101,7 +104,7 @@ const planets = [
   {
     name: "Uranus",
     type: "Ice Giant",
-    image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=900",
+    image: "/textures/2k_uranus.jpg",
     description:
       "Uranus is an ice giant with a blue-green appearance. It rotates on its side compared with most other planets.",
     distance: "2.87 Billion km",
@@ -115,7 +118,7 @@ const planets = [
   {
     name: "Neptune",
     type: "Ice Giant",
-    image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=900",
+    image: "/textures/2k_neptune.jpg",
     description:
       "Neptune is the farthest recognized planet from the Sun. It is known for its deep blue colour and powerful winds.",
     distance: "4.50 Billion km",
@@ -153,7 +156,8 @@ function SolarSystem() {
       <div className="solar-header">
         <div>
           <span className="solar-eyebrow">
-            <Sparkles size={15} /> COSMIC EXPLORATION
+            <Sparkles size={15} />
+            COSMIC EXPLORATION
           </span>
 
           <h1>Solar System Explorer</h1>
@@ -185,11 +189,14 @@ function SolarSystem() {
           </div>
         </div>
 
+        {/* PLANET SELECTOR */}
+
         <div className="planet-selector">
 
           {planets.map((item, index) => (
             <button
               key={item.name}
+              type="button"
               className={
                 selectedPlanet === index
                   ? "planet-option selected"
@@ -217,28 +224,39 @@ function SolarSystem() {
 
       </section>
 
+      {/* INTERACTIVE 3D SOLAR SYSTEM */}
+
+      <SolarSystem3D
+        selectedPlanet={planet.name}
+        onSelect={setSelectedPlanet}
+      />
+
       {/* SELECTED PLANET DETAILS */}
 
       <section className="planet-details">
 
+        {/* PLANET IMAGE */}
+
         <div className="planet-image-panel">
+  <Planet3D name={planet.name} />
 
-          <img
-            src={planet.image}
-            alt={planet.name}
-            className="planet-main-image"
-          />
+  <div className="planet-image-overlay"></div>
 
-          <div className="planet-image-overlay" />
+  <div className="planet-image-caption">
+    <span>{planet.type}</span>
+    <h2>{planet.name}</h2>
+    <p>Explore the planet in 3D</p>
+  </div>
 
-          <div className="planet-image-caption">
-            <span>PLANET {String(selectedPlanet + 1).padStart(2, "0")}</span>
-            <h2>{planet.name}</h2>
-            <p>{planet.type}</p>
-          </div>
+          {/* PLANET NAVIGATION */}
 
           <div className="planet-navigation">
-            <button onClick={previousPlanet} aria-label="Previous planet">
+
+            <button
+              type="button"
+              onClick={previousPlanet}
+              aria-label="Previous planet"
+            >
               <ArrowLeft size={19} />
             </button>
 
@@ -246,17 +264,25 @@ function SolarSystem() {
               {selectedPlanet + 1} / {planets.length}
             </span>
 
-            <button onClick={nextPlanet} aria-label="Next planet">
+            <button
+              type="button"
+              onClick={nextPlanet}
+              aria-label="Next planet"
+            >
               <ArrowRight size={19} />
             </button>
+
           </div>
 
         </div>
 
+        {/* PLANET INFORMATION */}
+
         <div className="planet-information">
 
           <span className="info-label">
-            <Info size={15} /> PLANET OVERVIEW
+            <Info size={15} />
+            PLANET OVERVIEW
           </span>
 
           <h2>{planet.name}</h2>
@@ -265,12 +291,15 @@ function SolarSystem() {
             {planet.description}
           </p>
 
+          {/* PLANET FACTS */}
+
           <div className="planet-facts">
 
             <div className="fact-card">
               <div className="fact-icon purple">
                 <Orbit size={19} />
               </div>
+
               <span>DISTANCE FROM SUN</span>
               <h3>{planet.distance}</h3>
             </div>
@@ -279,6 +308,7 @@ function SolarSystem() {
               <div className="fact-icon blue">
                 <Ruler size={19} />
               </div>
+
               <span>DIAMETER</span>
               <h3>{planet.diameter}</h3>
             </div>
@@ -287,6 +317,7 @@ function SolarSystem() {
               <div className="fact-icon orange">
                 <Thermometer size={19} />
               </div>
+
               <span>AVERAGE TEMPERATURE</span>
               <h3>{planet.temperature}</h3>
             </div>
@@ -295,6 +326,7 @@ function SolarSystem() {
               <div className="fact-icon cyan">
                 <RotateCw size={19} />
               </div>
+
               <span>ROTATION PERIOD</span>
               <h3>{planet.rotation}</h3>
             </div>
@@ -311,6 +343,7 @@ function SolarSystem() {
 
         <div className="extra-card">
           <Sun size={22} />
+
           <div>
             <span>NUMBER OF MOONS</span>
             <h3>{planet.moons}</h3>
@@ -319,6 +352,7 @@ function SolarSystem() {
 
         <div className="extra-card">
           <Orbit size={22} />
+
           <div>
             <span>ORBITAL PERIOD</span>
             <h3>{planet.year}</h3>

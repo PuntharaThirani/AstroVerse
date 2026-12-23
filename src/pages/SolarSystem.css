@@ -218,29 +218,41 @@
   margin-bottom: 20px;
 }
 
+/* PLANET IMAGE PANEL */
+
 .planet-image-panel {
   height: 390px;
   position: relative;
   border: 1px solid #292e4c;
   border-radius: 14px;
   overflow: hidden;
-  background: #121629;
+  background:
+    radial-gradient(circle at center, #17294b, #080d1c 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .planet-main-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: opacity 0.3s;
+  object-fit: contain;
+  padding: 25px;
+  transition: transform 0.4s ease;
+}
+
+.planet-image-panel:hover .planet-main-image {
+  transform: scale(1.04);
 }
 
 .planet-image-overlay {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     0deg,
-    rgba(5, 7, 20, 0.95),
-    rgba(5, 7, 20, 0.05) 75%
+    rgba(5, 7, 20, 0.92),
+    transparent 65%
   );
 }
 
@@ -509,4 +521,60 @@
   .planet-extra {
     grid-template-columns: 1fr;
   }
+}
+
+.planet-image-panel {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #292e4c;
+  border-radius: 14px;
+  background: radial-gradient(circle, #17294b, #080d1c 75%);
+}
+
+.planet-image-panel .planet-3d-view {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.planet-image-panel .planet-3d-hint {
+  bottom: 15px;
+  z-index: 5;
+}
+
+.planet-image-panel .planet-3d-controls {
+  z-index: 6;
+}
+
+.planet-image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 7, 20, 0.9),
+    transparent 65%
+  );
+  z-index: 2;
+}
+
+.planet-image-caption,
+.planet-navigation {
+  z-index: 4;
+}
+
+.planet-image-panel {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #292e4c;
+  border-radius: 14px;
+  background: radial-gradient(circle, #17294b, #080d1c 75%);
+}
+
+.planet-image-panel .planet-3d-view {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
 }

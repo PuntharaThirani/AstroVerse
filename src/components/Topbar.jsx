@@ -1,6 +1,7 @@
 
 import { Search, Bell, UserCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 function Topbar() {
   const { user } = useAuth();
@@ -35,13 +36,18 @@ function Topbar() {
           <Bell size={20} />
         </button>
 
-        <div className="topbar-profile">
+        <Link
+          to="/profile"
+          className="topbar-profile"
+          title="My Profile"
+        >
           <UserCircle size={25} />
+
           <div className="topbar-profile-details">
             <strong>{displayName}</strong>
             <span>AstroVerse Explorer</span>
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   );

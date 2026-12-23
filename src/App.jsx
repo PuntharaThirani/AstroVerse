@@ -16,6 +16,7 @@ import Favorites from "./pages/Favorites";
 
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -57,6 +58,7 @@ function App() {
           <Route path="/planets" element={<PlanetExplorer />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>
 

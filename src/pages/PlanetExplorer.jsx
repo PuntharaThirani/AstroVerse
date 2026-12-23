@@ -11,6 +11,7 @@ import {
   Ruler,
 } from "lucide-react";
 import "./PlanetExplorer.css";
+import Planet3D from "../components/Planet3D";
 
 const planets = [
   {
@@ -26,6 +27,9 @@ const planets = [
     description:
       "Mercury is the smallest planet in our Solar System and the closest planet to the Sun. It has a heavily cratered surface.",
     fact: "A year on Mercury is shorter than an Earth day.",
+    gravity: "3.7 m/s²",
+    axialTilt: "0.03°",
+    atmosphere: "Very thin exosphere",
   },
   {
     name: "Venus",
@@ -40,6 +44,9 @@ const planets = [
     description:
       "Venus is the hottest planet in our Solar System. Its thick atmosphere traps heat through an intense greenhouse effect.",
     fact: "Venus rotates in the opposite direction to most planets.",
+    gravity: "8.87 m/s²",
+    axialTilt: "177.4°",
+    atmosphere: "Carbon dioxide, nitrogen",
   },
   {
     name: "Earth",
@@ -54,6 +61,9 @@ const planets = [
     description:
       "Earth is our home planet. It has liquid water on its surface and is currently the only known planet to support life.",
     fact: "About 71% of Earth's surface is covered by water.",
+    gravity: "9.81 m/s²",
+    axialTilt: "23.4°",
+    atmosphere: "Nitrogen, oxygen",
   },
   {
     name: "Mars",
@@ -68,6 +78,9 @@ const planets = [
     description:
       "Mars is known as the Red Planet because of iron minerals in its soil. Scientists study it for clues about the possibility of ancient life.",
     fact: "Mars has the largest volcano in the Solar System, Olympus Mons.",
+    gravity: "3.71 m/s²",
+    axialTilt: "25.2°",
+    atmosphere: "Carbon dioxide, nitrogen, argon",
   },
   {
     name: "Jupiter",
@@ -82,6 +95,9 @@ const planets = [
     description:
       "Jupiter is the largest planet in the Solar System. It is a gas giant with powerful storms, including the famous Great Red Spot.",
     fact: "Jupiter's Great Red Spot is a giant storm that has lasted for centuries.",
+    gravity: "24.79 m/s²",
+    axialTilt: "3.1°",
+    atmosphere: "Hydrogen, helium",
   },
   {
     name: "Saturn",
@@ -96,6 +112,9 @@ const planets = [
     description:
       "Saturn is a gas giant famous for its spectacular ring system, which is made mainly of ice and rocky particles.",
     fact: "Saturn is so low in density that it would float in water if a large enough ocean existed.",
+    gravity: "10.44 m/s²",
+    axialTilt: "26.7°",
+    atmosphere: "Hydrogen, helium",
   },
   {
     name: "Uranus",
@@ -110,6 +129,9 @@ const planets = [
     description:
       "Uranus is an ice giant with a blue-green appearance caused by methane in its atmosphere. It rotates on its side.",
     fact: "Uranus has an extreme axial tilt of about 98 degrees.",
+    gravity: "8.69 m/s²",
+    axialTilt: "97.8°",
+    atmosphere: "Hydrogen, helium, methane",
   },
   {
     name: "Neptune",
@@ -124,6 +146,9 @@ const planets = [
     description:
       "Neptune is the farthest recognised planet from the Sun. It is a cold, dark world with extremely powerful winds.",
     fact: "Neptune has some of the fastest winds measured on any planet.",
+    gravity: "11.15 m/s²",
+    axialTilt: "28.3°",
+    atmosphere: "Hydrogen, helium, methane",
   },
 ];
 
@@ -151,14 +176,17 @@ function PlanetExplorer() {
   const planetB = planets.find((planet) => planet.name === compareB);
 
   const comparisonRows = [
-    { label: "Type", key: "type", icon: Globe2 },
-    { label: "Diameter", key: "diameter", icon: Ruler },
-    { label: "Distance from Sun", key: "distance", icon: Orbit },
-    { label: "Average temperature", key: "temperature", icon: Thermometer },
-    { label: "Day length", key: "day", icon: Clock3 },
-    { label: "Year length", key: "year", icon: Orbit },
-    { label: "Known moons", key: "moons", icon: Globe2 },
-  ];
+  { label: "Type", key: "type", icon: Globe2 },
+  { label: "Diameter", key: "diameter", icon: Ruler },
+  { label: "Distance from Sun", key: "distance", icon: Orbit },
+  { label: "Average temperature", key: "temperature", icon: Thermometer },
+  { label: "Gravity", key: "gravity", icon: Globe2 },
+  { label: "Axial tilt", key: "axialTilt", icon: Orbit },
+  { label: "Day length", key: "day", icon: Clock3 },
+  { label: "Year length", key: "year", icon: Orbit },
+  { label: "Atmosphere", key: "atmosphere", icon: Globe2 },
+  { label: "Known moons", key: "moons", icon: Globe2 },
+];
 
   return (
     <div className="planet-explorer-page">
@@ -240,13 +268,8 @@ function PlanetExplorer() {
 
       <section className="planet-details-section">
         <div className="planet-details-visual">
-          <div
-            className={`planet-details-sphere sphere-${selectedPlanet.name.toLowerCase()}`}
-            style={{ "--planet-color": selectedPlanet.color }}
-          />
-          <span className="planet-orbit orbit-one" />
-          <span className="planet-orbit orbit-two" />
-        </div>
+  <Planet3D name={selectedPlanet.name} />
+</div>
 
         <div className="planet-details-content">
           <span className="planet-eyebrow">PLANET PROFILE</span>
@@ -255,23 +278,51 @@ function PlanetExplorer() {
           <p>{selectedPlanet.description}</p>
 
           <div className="planet-detail-stats">
-            <div>
-              <span>Diameter</span>
-              <strong>{selectedPlanet.diameter}</strong>
-            </div>
-            <div>
-              <span>Distance from Sun</span>
-              <strong>{selectedPlanet.distance}</strong>
-            </div>
-            <div>
-              <span>Temperature</span>
-              <strong>{selectedPlanet.temperature}</strong>
-            </div>
-            <div>
-              <span>Known moons</span>
-              <strong>{selectedPlanet.moons}</strong>
-            </div>
-          </div>
+  <div>
+    <span>Diameter</span>
+    <strong>{selectedPlanet.diameter}</strong>
+  </div>
+
+  <div>
+    <span>Distance from Sun</span>
+    <strong>{selectedPlanet.distance}</strong>
+  </div>
+
+  <div>
+    <span>Temperature</span>
+    <strong>{selectedPlanet.temperature}</strong>
+  </div>
+
+  <div>
+    <span>Gravity</span>
+    <strong>{selectedPlanet.gravity}</strong>
+  </div>
+
+  <div>
+    <span>Day Length</span>
+    <strong>{selectedPlanet.day}</strong>
+  </div>
+
+  <div>
+    <span>Year Length</span>
+    <strong>{selectedPlanet.year}</strong>
+  </div>
+
+  <div>
+    <span>Axial Tilt</span>
+    <strong>{selectedPlanet.axialTilt}</strong>
+  </div>
+
+  <div>
+    <span>Known Moons</span>
+    <strong>{selectedPlanet.moons}</strong>
+  </div>
+</div>
+
+<div className="planet-atmosphere">
+  <span>ATMOSPHERE</span>
+  <p>{selectedPlanet.atmosphere}</p>
+</div>
 
           <div className="planet-fun-fact">
             <strong>Did you know?</strong>

@@ -9,7 +9,10 @@ import {
   ExternalLink,
   Clock,
   Rocket,
+  Heart,
 } from "lucide-react";
+
+import { useFavorites } from "../context/FavoritesContext";
 import "./SpaceNews.css";
 
 const NEWS_API = "https://api.spaceflightnewsapi.net/v4/articles/";
@@ -28,6 +31,10 @@ function SpaceNews() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [pendingFavorites, setPendingFavorites] = useState([]);
+  const [favoriteError, setFavoriteError] = useState("");
+
+  const { toggleFavorite, isFavorite } = useFavorites();
 
   const fetchNews = async () => {
     try {
@@ -54,6 +61,34 @@ function SpaceNews() {
     fetchNews();
   }, []);
 
+  const handleFavorite = async (article) => {
+    const favoriteId = `news-${article.id}`;
+
+    if (pendingFavorites.includes(favoriteId)) return;
+
+    setPendingFavorites((previous) => [...previous, favoriteId]);
+    setFavoriteError("");
+
+    const result = await toggleFavorite({
+      id: favoriteId,
+      title: article.title,
+      category: `Space News - ${article.news_site || "News"}`,
+      description: article.summary || "",
+      image: article.image_url || "",
+      source: article.url || "",
+    });
+
+    if (result?.error) {
+      setFavoriteError(
+        "Unable to update favorites. Please try again."
+      );
+    }
+
+    setPendingFavorites((previous) =>
+      previous.filter((id) => id !== favoriteId)
+    );
+  };
+
   const filteredArticles = useMemo(() => {
     return articles.filter((article) => {
       const title = article.title?.toLowerCase() || "";
@@ -67,7 +102,9 @@ function SpaceNews() {
         article.title,
         article.summary,
         ...(article.news_site ? [article.news_site] : []),
-        ...(article.launches || []).map((item) => item.provider || ""),
+        ...(article.launches || []).map(
+          (item) => item.provider || ""
+        ),
       ]
         .join(" ")
         .toLowerCase();
@@ -106,6 +143,47 @@ function SpaceNews() {
 
   const featuredArticle = filteredArticles[0];
   const remainingArticles = filteredArticles.slice(1);
+
+  const renderFavoriteButton = (article) => {
+    const favoriteId = `news-${article.id}`;
+    const saved = isFavorite(favoriteId);
+    const pending = pendingFavorites.includes(favoriteId);
+
+    return (
+      <button
+        type="button"
+        className={`space-news-favorite ${
+          saved ? "active" : ""
+        }`}
+        onClick={() => handleFavorite(article)}
+        disabled={pending}
+        aria-label={
+          saved
+            ? "Remove from favorites"
+            : "Save to favorites"
+        }
+        aria-pressed={saved}
+        title={
+          saved
+            ? "Remove from Favorites"
+            : "Save to Favorites"
+        }
+      >
+        <Heart
+          size={18}
+          fill={saved ? "currentColor" : "none"}
+        />
+
+        <span>
+          {pending
+            ? "Updating..."
+            : saved
+              ? "Saved"
+              : "Save"}
+        </span>
+      </button>
+    );
+  };
 
   return (
     <div className="space-news-page">
@@ -165,6 +243,12 @@ function SpaceNews() {
         ))}
       </section>
 
+      {favoriteError && (
+        <p className="space-news-favorite-error">
+          {favoriteError}
+        </p>
+      )}
+
       {loading && (
         <div className="space-news-loading">
           <div className="space-news-spinner" />
@@ -199,6 +283,10 @@ function SpaceNews() {
                 <span className="space-news-featured-label">
                   LATEST STORY
                 </span>
+
+                <div className="space-news-featured-favorite">
+                  {renderFavoriteButton(featuredArticle)}
+                </div>
               </div>
 
               <div className="space-news-featured-content">
@@ -263,6 +351,10 @@ function SpaceNews() {
                       alt={article.title}
                       loading="lazy"
                     />
+
+                    <div className="space-news-card-favorite">
+                      {renderFavoriteButton(article)}
+                    </div>
                   </div>
 
                   <div className="space-news-card-content">
@@ -295,13 +387,15 @@ function SpaceNews() {
               ))}
             </section>
           ) : (
-            <div className="space-news-empty">
-              <Search size={30} />
-              <h3>No articles found</h3>
-              <p>
-                Try another search term or choose a different category.
-              </p>
-            </div>
+            !featuredArticle && (
+              <div className="space-news-empty">
+                <Search size={30} />
+                <h3>No articles found</h3>
+                <p>
+                  Try another search term or choose a different category.
+                </p>
+              </div>
+            )
           )}
         </>
       )}

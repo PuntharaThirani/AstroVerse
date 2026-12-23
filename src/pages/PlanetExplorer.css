@@ -579,3 +579,105 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 3D Planet Viewer */
+.planet-details-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+  background: transparent;
+}
+
+.planet-details-visual .planet-3d-view {
+  width: 100%;
+  height: 400px;
+}
+
+@media (max-width: 700px) {
+  .planet-details-visual .planet-3d-view {
+    height: 300px;
+  }
+}
+
+.planet-details-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+  background: transparent;
+}
+
+.planet-details-visual .planet-3d-view {
+  width: 100%;
+  height: 400px;
+}
+
+@media (max-width: 700px) {
+  .planet-details-visual .planet-3d-view {
+    height: 300px;
+  }
+}
+
+
+/* Extended Planet Information */
+
+.planet-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.planet-detail-stats > div {
+  min-width: 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(150, 160, 200, 0.13);
+  border-radius: 12px;
+}
+
+.planet-detail-stats span {
+  display: block;
+  margin-bottom: 8px;
+  color: #929db5;
+  font-size: 11px;
+}
+
+.planet-detail-stats strong {
+  display: block;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.planet-atmosphere {
+  margin-top: 16px;
+  padding: 17px;
+  background: rgba(139, 124, 255, 0.08);
+  border: 1px solid rgba(139, 124, 255, 0.2);
+  border-radius: 12px;
+}
+
+.planet-atmosphere span {
+  color: #a99aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.planet-atmosphere p {
+  margin: 9px 0 0;
+  color: #dce3f5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 500px) {
+  .planet-detail-stats {
+    grid-template-columns: 1fr;
+  }
+}

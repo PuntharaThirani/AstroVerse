@@ -7,7 +7,10 @@ import {
   RefreshCw,
   Telescope,
   ExternalLink,
+  Heart,
 } from "lucide-react";
+
+import { useFavorites } from "../context/FavoritesContext";
 import "./APOD.css";
 
 const APOD_API =
@@ -17,15 +20,13 @@ function getToday() {
   return new Date().toLocaleDateString("en-CA");
 }
 
-// Convert YYYY-MM-DD into NASA's YYMMDD date format
 function convertDate(date) {
   const [year, month, day] = date.split("-");
   return `${year.slice(2)}${month}${day}`;
 }
 
-// Remove HTML tags from NASA explanation text
 function cleanText(text = "") {
-  return text
+  return String(text)
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
@@ -40,12 +41,17 @@ function APOD() {
   const [apod, setApod] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [favoriteLoading, setFavoriteLoading] = useState(false);
+  const [favoriteMessage, setFavoriteMessage] = useState("");
+
+  const { toggleFavorite, isFavorite } = useFavorites();
 
   const fetchAPOD = async (date) => {
     try {
       setLoading(true);
       setError("");
       setApod(null);
+      setFavoriteMessage("");
 
       const dateCode = convertDate(date);
 
@@ -72,6 +78,36 @@ function APOD() {
 
   const handleToday = () => {
     setSelectedDate(getToday());
+  };
+
+  const favoriteId = apod?.date
+    ? `apod-${apod.date}`
+    : "";
+
+  const saved = favoriteId ? isFavorite(favoriteId) : false;
+
+  const handleFavorite = async () => {
+    if (!apod || !favoriteId || favoriteLoading) return;
+
+    setFavoriteLoading(true);
+    setFavoriteMessage("");
+
+    const result = await toggleFavorite({
+      id: favoriteId,
+      title: cleanText(apod.title),
+      category: "NASA APOD",
+      description: cleanText(apod.explanation),
+      image: apod.hdurl || apod.url || apod.thumbnail_url || "",
+      source: apod.permalink || "",
+    });
+
+    if (result?.error) {
+      setFavoriteMessage(
+        "Unable to update favorites. Please try again."
+      );
+    }
+
+    setFavoriteLoading(false);
   };
 
   return (
@@ -113,7 +149,7 @@ function APOD() {
             }
           />
 
-          <button onClick={handleToday}>
+          <button type="button" onClick={handleToday}>
             <RefreshCw size={16} />
             Today
           </button>
@@ -123,9 +159,7 @@ function APOD() {
       {loading && (
         <div className="apod-loading">
           <div className="apod-spinner" />
-
           <h3>Exploring the universe...</h3>
-
           <p>Loading NASA's astronomy discovery.</p>
         </div>
       )}
@@ -135,10 +169,12 @@ function APOD() {
           <ImageIcon size={35} />
 
           <h3>Something went wrong</h3>
-
           <p>{error}</p>
 
-          <button onClick={() => fetchAPOD(selectedDate)}>
+          <button
+            type="button"
+            onClick={() => fetchAPOD(selectedDate)}
+          >
             <RefreshCw size={16} />
             Try Again
           </button>
@@ -215,22 +251,50 @@ function APOD() {
 
             <div className="apod-explanation">
               <h3>About this discovery</h3>
-
-              <p>
-                {cleanText(apod.explanation)}
-              </p>
+              <p>{cleanText(apod.explanation)}</p>
             </div>
 
-            {apod.permalink && (
-              <a
-                href={apod.permalink}
-                target="_blank"
-                rel="noreferrer"
-                className="apod-hd-button"
+            <div className="apod-actions">
+
+              <button
+                type="button"
+                className={`apod-favorite-button ${
+                  saved ? "active" : ""
+                }`}
+                onClick={handleFavorite}
+                disabled={favoriteLoading}
+                aria-pressed={saved}
               >
-                View NASA Article
-                <ExternalLink size={16} />
-              </a>
+                <Heart
+                  size={18}
+                  fill={saved ? "currentColor" : "none"}
+                />
+
+                {favoriteLoading
+                  ? "Updating..."
+                  : saved
+                    ? "Saved to Favorites"
+                    : "Save to Favorites"}
+              </button>
+
+              {apod.permalink && (
+                <a
+                  href={apod.permalink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="apod-hd-button"
+                >
+                  View NASA Article
+                  <ExternalLink size={16} />
+                </a>
+              )}
+
+            </div>
+
+            {favoriteMessage && (
+              <p className="apod-favorite-error">
+                {favoriteMessage}
+              </p>
             )}
 
             <p className="apod-source">

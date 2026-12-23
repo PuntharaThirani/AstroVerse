@@ -1,5 +1,6 @@
-
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+
 import {
   LayoutDashboard,
   Orbit,
@@ -12,6 +13,7 @@ import {
   Rocket,
   LogOut,
   UserCircle,
+  UserRound
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -26,21 +28,36 @@ const menuItems = [
   { name: "Planet Explorer", path: "/planets", icon: Rocket },
   { name: "Space Quiz", path: "/quiz", icon: Brain },
   { name: "Favorites", path: "/favorites", icon: Heart },
+  { name: "My Profile", path: "/profile", icon: UserRound }
 ];
 
 function Sidebar() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
 
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
   const handleLogout = async () => {
-    const { error } = await signOut();
+    if (loggingOut) return;
 
-    if (error) {
+    setLoggingOut(true);
+    setLogoutError("");
+
+    try {
+      const { error } = await signOut();
+
+      if (error) {
+        throw error;
+      }
+
+      navigate("/login", { replace: true });
+    } catch (error) {
       console.error("Logout failed:", error.message);
-      return;
+      setLogoutError("Logout failed. Please try again.");
+    } finally {
+      setLoggingOut(false);
     }
-
-    navigate("/login", { replace: true });
   };
 
   const displayName =
@@ -91,19 +108,25 @@ function Sidebar() {
       <div className="sidebar-user">
         <div className="sidebar-user-info">
           <UserCircle size={30} />
+
           <div>
             <strong>{displayName}</strong>
             <span>{user?.email}</span>
           </div>
         </div>
 
+        {logoutError && (
+          <p className="logout-error">{logoutError}</p>
+        )}
+
         <button
           type="button"
           className="sidebar-logout"
           onClick={handleLogout}
+          disabled={loggingOut}
         >
           <LogOut size={17} />
-          <span>Logout</span>
+          <span>{loggingOut ? "Logging out..." : "Logout"}</span>
         </button>
       </div>
     </aside>

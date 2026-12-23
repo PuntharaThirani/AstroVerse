@@ -370,3 +370,65 @@
     max-height: 400px;
   }
 }
+
+
+.apod-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.apod-favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: 1px solid rgba(139, 124, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(139, 124, 255, 0.12);
+  color: #c5baff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.apod-favorite-button:hover {
+  background: rgba(139, 124, 255, 0.25);
+  border-color: #9b8cff;
+  transform: translateY(-2px);
+}
+
+.apod-favorite-button.active {
+  background: rgba(255, 85, 130, 0.14);
+  border-color: rgba(255, 85, 130, 0.55);
+  color: #ff7297;
+}
+
+.apod-favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.apod-favorite-error {
+  margin-top: 12px;
+  color: #ff8585;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .apod-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .apod-actions button,
+  .apod-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}

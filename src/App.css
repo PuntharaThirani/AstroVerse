@@ -624,3 +624,34 @@
     padding-left: 8px;
   }
 }
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.topbar-profile:hover {
+  opacity: 0.8;
+}
+
+.topbar-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.logout-error {
+  color: #ff6b6b;
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}

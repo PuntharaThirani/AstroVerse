@@ -1,0 +1,72 @@
+
+.planet-3d-view {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: radial-gradient(
+    circle at center,
+    #17294b 0%,
+    #090f20 55%,
+    #050914 100%
+  );
+}
+
+.planet-3d-view canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.planet-3d-hint {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b8c5e5;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(5, 9, 20, 0.65);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+@media (max-width: 700px) {
+  .planet-3d-view {
+    height: 300px;
+  }
+}
+
+
+.planet-3d-controls {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 5;
+}
+
+.planet-3d-controls button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(155, 145, 255, 0.35);
+  border-radius: 9px;
+  background: rgba(12, 19, 42, 0.85);
+  color: #dcd8ff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.planet-3d-controls button:hover {
+  background: #6555d9;
+  color: white;
+  border-color: #887aff;
+}
+
+.planet-3d-hint {
+  z-index: 4;
+}
